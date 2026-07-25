@@ -1,6 +1,6 @@
 module ps2_to_seg_top (
     input  logic clk,
-    input  logic reset,
+    input  logic KEY0,
 
     input  logic ps2_clk_raw,
     input  logic ps2_data_raw,
@@ -9,6 +9,8 @@ module ps2_to_seg_top (
     output logic [6:0] HEX0    // lower nibble
 );
 
+    logic reset;
+    assign reset = ~KEY0;
     logic ps2_clk_sync, ps2_data_sync;
     logic [7:0] scan_code;
     logic byte_ready, parity_error;
